@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UniPay engineering case study | Mohamed Ali El-Sayed</title>
+    <meta
+      name="description"
+      content="How Mohamed Ali El-Sayed approached validation, entity-scoped authorization and data access in NestJS HR workflows at UniPay."
+    />
+    <meta name="theme-color" content="#f7f2e8" />
+    <link
+      rel="canonical"
+      href="https://mo7amed-ali186.github.io/my-profile/case-study.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mohamed Ali El-Sayed" />
+    <meta
+      property="og:title"
+      content="UniPay engineering case study | Mohamed Ali El-Sayed"
+    />
+    <meta
+      property="og:description"
+      content="How Mohamed Ali El-Sayed approached validation, entity-scoped authorization and data access in NestJS HR workflows at UniPay."
+    />
+    <meta
+      property="og:url"
+      content="https://mo7amed-ali186.github.io/my-profile/case-study.html"
+    />
+    <meta
+      property="og:image"
+      content="https://mo7amed-ali186.github.io/my-profile/assets/og-card.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta
+      property="og:image:alt"
+      content="Mohamed Ali El-Sayed, backend developer"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="UniPay engineering case study | Mohamed Ali El-Sayed"
+    />
+    <meta
+      name="twitter:description"
+      content="How Mohamed Ali El-Sayed approached validation, entity-scoped authorization and data access in NestJS HR workflows at UniPay."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mo7amed-ali186.github.io/my-profile/assets/og-card.jpg"
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/bitter-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <header class="mast">
+        <a
+          class="wordmark"
+          href="index.html"
+          aria-label="Mohamed Ali El-Sayed, home"
+          >MA<span>.</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="index.html">Profile</a><a href="projects.html">Work</a
+          ><a href="case-study.html" aria-current="page">Case study</a>
+        </nav>
+      </header>
+      <main id="main" tabindex="-1">
+        <article class="paper story">
+          <header class="storyhead">
+            <p class="eyebrow">
+              Engineering case study &nbsp;/&nbsp; Professional work
+            </p>
+            <h1>Who can act on an employee record?</h1>
+            <p class="lede">
+              Designing access checks for enterprise HR workflows at UniPay.
+            </p>
+            <dl class="meta">
+              <div>
+                <dt>Role</dt>
+                <dd>Full Stack Developer</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Backend APIs &amp; data access</dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd>NestJS · TypeScript · PostgreSQL · Angular</dd>
+              </div>
+            </dl>
+          </header>
+          <div class="prose">
+            <section>
+              <p class="eyebrow">01 &nbsp;/&nbsp; Context</p>
+              <h2>A role is only half the answer</h2>
+              <p>
+                A user can have permission to manage employee records without
+                having permission to manage <em>every</em> employee. In my
+                backend work at UniPay, I implemented checks for both the action
+                a user could perform and the entities they were assigned to.
+              </p>
+            </section>
+            <section>
+              <p class="eyebrow">02 &nbsp;/&nbsp; My contribution</p>
+              <h2>Separate three questions</h2>
+              <p>
+                In NestJS, I worked on typed request validation, business rules
+                and authorization. These checks solve different problems, so
+                passing one cannot stand in for the others.
+              </p>
+              <dl class="decisions">
+                <div>
+                  <dt>Is the request well formed?</dt>
+                  <dd>
+                    TypeScript DTOs define the expected payload. Validation
+                    checks what actually arrived, rather than relying on the
+                    form to send the right shape.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Is the operation valid?</dt>
+                  <dd>
+                    Business rules determine whether the requested change makes
+                    sense for that workflow, even when the input has the right
+                    types.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Is this user allowed to act here?</dt>
+                  <dd>
+                    Role-based permissions control the action. Entity-scoped
+                    checks restrict which records that action can affect.
+                  </dd>
+                </div>
+              </dl>
+              <aside class="example">
+                <p class="eyebrow">Illustrative example</p>
+                <p>
+                  If a user is assigned to Company A, a correctly formatted
+                  request for an employee of Company B must still be refused. A
+                  valid payload and the right role are not enough.
+                </p>
+              </aside>
+            </section>
+            <section>
+              <p class="eyebrow">03 &nbsp;/&nbsp; Data and delivery</p>
+              <h2>Carry the contract through to the screen</h2>
+              <p>
+                I maintained PostgreSQL entities and migrations with TypeORM and
+                worked with Mongoose repositories for document data. In Angular,
+                I connected request screens to typed API models and handled
+                validation, loading and error states.
+              </p>
+              <p>
+                The interface can explain why a request failed. The API remains
+                responsible for enforcing the rule, regardless of which client
+                made the request.
+              </p>
+            </section>
+            <section>
+              <p class="eyebrow">04 &nbsp;/&nbsp; Takeaway</p>
+              <h2>Make the boundary explicit</h2>
+              <p>
+                For an employee-facing workflow, I ask three separate questions
+                in review: what input is accepted, what change is valid, and who
+                may make that change to this record. Together they describe the
+                behavior more precisely than a list of endpoints.
+              </p>
+            </section>
+            <p class="note">
+              This summary describes my contributions without client
+              information, proprietary code or internal system details. The
+              company example is illustrative.
+            </p>
+            <div class="actions">
+              <a class="btn" href="projects.html#public-projects"
+                >Explore public projects <span aria-hidden="true">→</span></a
+              ><a class="btn outline" href="assets/Mohamed-Ali-CV.pdf"
+                >View CV <small>PDF</small></a
+              >
+            </div>
+          </div>
+        </article>
+      </main>
+      <footer>
+        <p>Mohamed Ali El-Sayed <span>·</span> Cairo, Egypt</p>
+        <nav aria-label="Contact">
+          <a href="mailto:m07amedali2345@gmail.com">Email</a
+          ><a href="https://www.linkedin.com/in/mohammed-ali-5a61b5227"
+            >LinkedIn</a
+          ><a href="https://github.com/Mo7amed-Ali186">GitHub</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,22 +1,11 @@
-# Mohamed Ali | Portfolio
+# Mohamed Ali El-Sayed | Backend Developer
 
-Personal portfolio for Mohamed Ali El-Sayed, Backend & Full Stack Developer.
+A static engineering portfolio built with semantic HTML, responsive CSS, a self-hosted Bitter font and no client-side dependencies.
 
-Projects, experience, skills, and contact details, built with HTML, CSS, and JavaScript. Includes responsive navigation, project details, and email contact options.
+- [Profile](https://mo7amed-ali186.github.io/my-profile/): introduction, CV and contact links.
+- [Selected work](https://mo7amed-ali186.github.io/my-profile/projects.html): professional experience and four public backend projects.
+- [UniPay case study](https://mo7amed-ali186.github.io/my-profile/case-study.html): a public account of validation, entity-scoped authorization and data access in enterprise HR workflows.
 
-## Run locally
+## Local preview
 
-```sh
-python3 -m http.server 8080
-```
-
-Open http://localhost:8080.
-
-## Files
-
-- `index.html` — page structure and contact information
-- `styles.css` — responsive layout and visual styling
-- `app.js` — project content, navigation, and dialogs
-- `assets/` — project images
-
-GitHub Pages serves the repository root from the `main` branch.
+Run `python3 -m http.server 8080` in the repository root and open `http://localhost:8080/`. No install or build step is needed. HTML pages use relative asset links so they work both locally and under the GitHub Pages project path.
