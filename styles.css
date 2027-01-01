@@ -536,3 +536,27 @@ dt {
     color: #222;
   }
 }
+
+/* A concise timeline and separate public project collections. */
+.roles { list-style: none; margin: 0; padding: 0; }
+.roles li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; border-top: 1px solid var(--rule); padding: 1rem 0; }
+.roles li:last-child { padding-bottom: 0; }
+.roles h3 { font-size: 1.12rem; }
+.roles h3 span { font-weight: 450; }
+.roles p { max-width: 70ch; margin-top: .35rem; color: var(--soft); }
+.when { color: var(--muted); font-size: .86rem; font-weight: 620; }
+.work-set { margin-top: 16px; }
+.work-note { margin: 1.5rem 0; color: var(--soft); }
+.work-note a { font-weight: 650; }
+@media (max-width: 620px) {
+  .roles li { grid-template-columns: 1fr; gap: .35rem; }
+}
+
+@media (max-width: 500px) {
+  .hero h1 { font-size: clamp(1.95rem, 8.5vw, 2.65rem); margin-right: 92px; }
+  .hero .actions { gap: 8px; }
+  .hero .btn { padding: 9px 14px; font-size: .90rem; gap: 7px; }
+}
+@media (max-width: 360px) {
+  .hero h1 { margin-right: 69px; }
+}

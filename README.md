@@ -2,8 +2,8 @@
 
 A static engineering portfolio built with semantic HTML, responsive CSS, a self-hosted Bitter font and no client-side dependencies.
 
-- [Profile](https://mo7amed-ali186.github.io/my-profile/): introduction, CV and contact links.
-- [Selected work](https://mo7amed-ali186.github.io/my-profile/projects.html): professional experience and four public backend projects.
+- [Profile](https://mo7amed-ali186.github.io/my-profile/): introduction, selected employment, CV and contact links.
+- [Selected work](https://mo7amed-ali186.github.io/my-profile/projects.html): four public backend projects with links to their implementations.
 - [UniPay case study](https://mo7amed-ali186.github.io/my-profile/case-study.html): a public account of validation, entity-scoped authorization and data access in enterprise HR workflows.
 
 ## Local preview

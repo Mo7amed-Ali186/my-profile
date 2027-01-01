@@ -72,7 +72,7 @@
           >MA<span>.</span></a
         >
         <nav aria-label="Main navigation">
-          <a href="index.html">Profile</a><a href="projects.html">Work</a
+          <a href="index.html">Profile</a><a href="projects.html">Projects</a
           ><a href="case-study.html" aria-current="page">Case study</a>
         </nav>
       </header>
@@ -103,87 +103,23 @@
           </header>
           <div class="prose">
             <section>
-              <p class="eyebrow">01 &nbsp;/&nbsp; Context</p>
-              <h2>A role is only half the answer</h2>
-              <p>
-                A user can have permission to manage employee records without
-                having permission to manage <em>every</em> employee. In my
-                backend work at UniPay, I implemented checks for both the action
-                a user could perform and the entities they were assigned to.
-              </p>
+              <p class="eyebrow">01 &nbsp;/&nbsp; The problem</p>
+              <h2>A role is not a list of records</h2>
+              <p>In an HR application, two people can hold the same role but be responsible for different groups of employees. A permission such as “manage employees” answers which action someone can take. It does not say which records they can change.</p>
             </section>
             <section>
               <p class="eyebrow">02 &nbsp;/&nbsp; My contribution</p>
-              <h2>Separate three questions</h2>
-              <p>
-                In NestJS, I worked on typed request validation, business rules
-                and authorization. These checks solve different problems, so
-                passing one cannot stand in for the others.
-              </p>
-              <dl class="decisions">
-                <div>
-                  <dt>Is the request well formed?</dt>
-                  <dd>
-                    TypeScript DTOs define the expected payload. Validation
-                    checks what actually arrived, rather than relying on the
-                    form to send the right shape.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Is the operation valid?</dt>
-                  <dd>
-                    Business rules determine whether the requested change makes
-                    sense for that workflow, even when the input has the right
-                    types.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Is this user allowed to act here?</dt>
-                  <dd>
-                    Role-based permissions control the action. Entity-scoped
-                    checks restrict which records that action can affect.
-                  </dd>
-                </div>
-              </dl>
-              <aside class="example">
-                <p class="eyebrow">Illustrative example</p>
-                <p>
-                  If a user is assigned to Company A, a correctly formatted
-                  request for an employee of Company B must still be refused. A
-                  valid payload and the right role are not enough.
-                </p>
-              </aside>
+              <h2>Enforce the boundary in the API</h2>
+              <p>At UniPay, I implemented NestJS request validation, business rules and authorization for employee workflows. I used role checks for the action and entity-scoped checks for the records. Even a well-formed request still had to pass both permission checks.</p>
+              <aside class="example"><p class="eyebrow">Illustrative example</p><p>A user assigned to Company A may be allowed to edit an employee at A. Asking to make the same change to a record at Company B is a different authorization decision, even if the form data is identical.</p></aside>
             </section>
             <section>
-              <p class="eyebrow">03 &nbsp;/&nbsp; Data and delivery</p>
-              <h2>Carry the contract through to the screen</h2>
-              <p>
-                I maintained PostgreSQL entities and migrations with TypeORM and
-                worked with Mongoose repositories for document data. In Angular,
-                I connected request screens to typed API models and handled
-                validation, loading and error states.
-              </p>
-              <p>
-                The interface can explain why a request failed. The API remains
-                responsible for enforcing the rule, regardless of which client
-                made the request.
-              </p>
+              <p class="eyebrow">03 &nbsp;/&nbsp; From service to screen</p>
+              <h2>Keep the interface useful, not authoritative</h2>
+              <p>I maintained PostgreSQL entities and migrations with TypeORM and connected request-management screens in Angular to typed API models. The screens handle validation, loading and error states; the API decides whether a change is allowed.</p>
+              <p>Hiding an unavailable action can guide a user, but it does not enforce a rule for every client. Keeping that decision in the backend means a different interface does not get to define a different permission boundary.</p>
             </section>
-            <section>
-              <p class="eyebrow">04 &nbsp;/&nbsp; Takeaway</p>
-              <h2>Make the boundary explicit</h2>
-              <p>
-                For an employee-facing workflow, I ask three separate questions
-                in review: what input is accepted, what change is valid, and who
-                may make that change to this record. Together they describe the
-                behavior more precisely than a list of endpoints.
-              </p>
-            </section>
-            <p class="note">
-              This summary describes my contributions without client
-              information, proprietary code or internal system details. The
-              company example is illustrative.
-            </p>
+            <p class="note">Based on my professional work. The example uses fictional company labels; no client data, internal code or production metrics are published here.</p>
             <div class="actions">
               <a class="btn" href="projects.html#public-projects"
                 >Explore public projects <span aria-hidden="true">→</span></a

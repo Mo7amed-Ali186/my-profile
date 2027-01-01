@@ -6,7 +6,7 @@
     <title>Selected work | Mohamed Ali El-Sayed</title>
     <meta
       name="description"
-      content="Professional backend work at UniPay and four public Node.js, Express and MongoDB projects with source code."
+      content="Four public Node.js backend projects by Mohamed Ali El-Sayed, with links to the implementation behind orders, reporting, job applications and registration."
     />
     <meta name="theme-color" content="#f7f2e8" />
     <link
@@ -18,7 +18,7 @@
     <meta property="og:title" content="Selected work | Mohamed Ali El-Sayed" />
     <meta
       property="og:description"
-      content="Professional backend work at UniPay and four public Node.js, Express and MongoDB projects with source code."
+      content="Four public Node.js backend projects by Mohamed Ali El-Sayed, with links to the implementation behind orders, reporting, job applications and registration."
     />
     <meta
       property="og:url"
@@ -39,7 +39,7 @@
     <meta name="twitter:title" content="Selected work | Mohamed Ali El-Sayed" />
     <meta
       name="twitter:description"
-      content="Professional backend work at UniPay and four public Node.js, Express and MongoDB projects with source code."
+      content="Four public Node.js backend projects by Mohamed Ali El-Sayed, with links to the implementation behind orders, reporting, job applications and registration."
     />
     <meta
       name="twitter:image"
@@ -67,100 +67,49 @@
         >
         <nav aria-label="Main navigation">
           <a href="index.html">Profile</a
-          ><a href="projects.html" aria-current="page">Work</a
+          ><a href="projects.html" aria-current="page">Projects</a
           ><a href="case-study.html">Case study</a>
         </nav>
       </header>
       <main id="main" tabindex="-1">
         <section class="paper top">
-          <p class="eyebrow">Portfolio &nbsp;/&nbsp; Selected work</p>
-          <h1>Backend engineering</h1>
-          <p class="lede">
-            One case study from my professional work, followed by four public
-            projects you can inspect on GitHub.
-          </p>
+          <p class="eyebrow">Selected work &nbsp;/&nbsp; Public code</p>
+          <h1>Backend projects</h1>
+          <p class="lede">Four Node.js, Express and MongoDB projects. Each project links to the source file on GitHub that implements the workflow.</p>
         </section>
-        <section class="feature" aria-labelledby="featured">
-          <div>
-            <p class="eyebrow light">
-              Featured case study &nbsp;/&nbsp; UniPay
-            </p>
-            <h2 id="featured">Who can act on an employee record?</h2>
-            <p>
-              How I worked with NestJS, PostgreSQL and Angular to validate
-              requests and enforce access rules in HR applications.
-            </p>
-          </div>
-          <a class="lightlink" href="case-study.html"
-            >Read the case study <span aria-hidden="true">→</span></a
-          >
-        </section>
-        <section class="paper strip" aria-labelledby="public-projects">
-          <p class="eyebrow">Code portfolio</p>
-          <h2 id="public-projects">Public projects</h2>
+        <section class="paper strip work-set" aria-labelledby="public-projects">
+          <p class="eyebrow">Featured implementations</p>
+          <h2 id="public-projects">Checkout and reporting</h2>
           <div class="projects">
             <article class="project">
-              <p class="eyebrow">01 &nbsp;/&nbsp; Order operations</p>
-              <h3>Restaurant Management System</h3>
-              <p>
-                APIs for orders, inventory and reservations, with itemised
-                totals, stock tracking and reporting.
-              </p>
-              <p class="tech">Node.js · Express · MongoDB · JWT</p>
-              <a
-                class="under"
-                href="https://github.com/Mo7amed-Ali186/Restaurant-Management-System"
-                aria-label="View Restaurant Management System on GitHub"
-                >View source <span aria-hidden="true">↗</span></a
-              >
-            </article>
-            <article class="project">
-              <p class="eyebrow">02 &nbsp;/&nbsp; Registration</p>
-              <h3>Event Registration System</h3>
-              <p>
-                Accounts, event listings and participant registrations, with
-                token-based access for administrative actions.
-              </p>
-              <p class="tech">Node.js · Express · MongoDB · Joi</p>
-              <a
-                class="under"
-                href="https://github.com/Mo7amed-Ali186/Event-Registration-System"
-                aria-label="View Event Registration System on GitHub"
-                >View source <span aria-hidden="true">↗</span></a
-              >
-            </article>
-            <article class="project">
-              <p class="eyebrow">03 &nbsp;/&nbsp; Commerce</p>
               <h3>E-Commerce API</h3>
-              <p>
-                A catalogue-to-order workflow covering carts, image uploads,
-                input validation and PDF invoices.
-              </p>
-              <p class="tech">Node.js · Express · MongoDB · PDFKit</p>
-              <a
-                class="under"
-                href="https://github.com/Mo7amed-Ali186/E_COMMERCE"
-                aria-label="View E-Commerce API on GitHub"
-                >View source <span aria-hidden="true">↗</span></a
-              >
+              <p>At checkout, the order controller looks up product prices, multiplies by quantity and applies an eligible coupon. The resulting order supplies the line items for a PDF invoice.</p>
+              <a class="under" href="https://github.com/Mo7amed-Ali186/E_COMMERCE/blob/main/src/modules/Order/controller/order.controller.js">Read the order controller <span aria-hidden="true">→</span></a>
             </article>
             <article class="project">
-              <p class="eyebrow">04 &nbsp;/&nbsp; Administration</p>
-              <h3>Company Management API</h3>
-              <p>
-                Employee records, project tracking and resource allocation with
-                role-based permissions.
-              </p>
-              <p class="tech">Node.js · Express · MongoDB · JWT</p>
-              <a
-                class="under"
-                href="https://github.com/Mo7amed-Ali186/Company"
-                aria-label="View Company Management API on GitHub"
-                >View source <span aria-hidden="true">↗</span></a
-              >
+              <h3>Restaurant Management System</h3>
+              <p>The reporting endpoints turn sales, inventory and reservation records into Excel workbooks. The sales report resolves menu items and tables before writing the order rows.</p>
+              <a class="under" href="https://github.com/Mo7amed-Ali186/Restaurant-Management-System/blob/main/src/modules/reports/controller/report.controller.js">Read the report generator <span aria-hidden="true">→</span></a>
             </article>
           </div>
         </section>
+        <section class="paper strip work-set" aria-labelledby="other-projects">
+          <p class="eyebrow">More implementations</p>
+          <h2 id="other-projects">Applications and registrations</h2>
+          <div class="projects">
+            <article class="project">
+              <h3>Job Board API</h3>
+              <p>Companies publish jobs and candidates submit applications. Before creating an application, the handler looks up the job and checks for an existing submission from the same candidate.</p>
+              <a class="under" href="https://github.com/Mo7amed-Ali186/Company/blob/main/src/modules/Jobs/controller/job.controller.js">Read the jobs controller <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="project">
+              <h3>Event Registration System</h3>
+              <p>Participants can register for an event, cancel or view their registrations. The registration handler checks the user–event pair before accepting another sign-up.</p>
+              <a class="under" href="https://github.com/Mo7amed-Ali186/Event-Registration-System/blob/main/src/modules/Registration/controller/reg.controller.js">Read the registration logic <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </section>
+        <p class="work-note">For my professional work, <a href="case-study.html">read the UniPay case study</a>.</p>
       </main>
       <footer>
         <p>Mohamed Ali El-Sayed <span>·</span> Cairo, Egypt</p>
